@@ -4,14 +4,11 @@ FROM php:8.2-cli
 # Set working directory
 WORKDIR /app
 
-# Copy project files into container
+# Copy project files
 COPY . /app
 
-# Create logs directory and set permissions
+# Create logs directory
 RUN mkdir -p /app/logs && chmod -R 755 /app/logs
 
-# Expose port
-EXPOSE 8000
-
-# Start PHP built-in server
-CMD ["php", "-S", "0.0.0.0:8000"]
+# Use Render's dynamic port
+CMD sh -c "php -S 0.0.0.0:${PORT:-8000}"
